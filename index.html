@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f5ef">
+    <meta name="description" content="Plan a memorable celebration with custom catering menus for weddings, baptisms, birthdays, and more.">
+    <title>Gather &amp; Graze — Catering for life's celebrations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Gather and Graze home">
+        <span class="brand-mark" aria-hidden="true">g<span>&amp;</span>g</span>
+        <span>gather <i>&amp;</i> graze</span>
+      </a>
+      <a class="header-link" href="#booking">Plan your event <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> GOOD FOOD. GREAT GATHERINGS.</p>
+          <h1>Make room<br>for <em>together.</em></h1>
+          <p class="hero-description">Thoughtful catering for the moments that bring everyone to the table. Choose your occasion, build a menu you love, and let us take care of the rest.</p>
+          <a class="button button-dark" href="#booking">Build your menu <span aria-hidden="true">↓</span></a>
+          <div class="hero-note"><span class="note-stars" aria-hidden="true">✳</span> Made for your kind of celebration</div>
+        </div>
+        <div class="hero-art" role="img" aria-label="A beautifully arranged table ready for a celebration">
+          <div class="art-label"><span>THE ART OF</span><strong>coming<br>together</strong><span>EST. WITH LOVE · 2024</span></div>
+          <div class="art-caption">a table set for good things <span>✳</span></div>
+        </div>
+      </section>
+
+      <section class="occasion-strip" aria-label="Events we cater">
+        <span>HERE FOR YOUR</span>
+        <div><span class="occasion-icon" aria-hidden="true">✿</span> Weddings</div>
+        <div><span class="occasion-icon" aria-hidden="true">✧</span> Baptisms</div>
+        <div><span class="occasion-icon" aria-hidden="true">✳</span> Birthdays</div>
+        <div><span class="occasion-icon" aria-hidden="true">♡</span> All the in-betweens</div>
+      </section>
+
+      <section class="booking-section" id="booking">
+        <div class="booking-intro">
+          <p class="eyebrow"><span></span> YOUR TABLE, YOUR WAY</p>
+          <h2>Let’s make it<br><em>delicious.</em></h2>
+          <p>Tell us what you’re celebrating, then make the menu yours. Your estimate updates as you go, so you can plan with confidence.</p>
+          <div class="steps" aria-label="Booking steps">
+            <div class="step"><span>01</span><div><strong>Set the scene</strong><small>Tell us about your day</small></div></div>
+            <div class="step"><span>02</span><div><strong>Pick your menu</strong><small>Choose a package and extras</small></div></div>
+            <div class="step"><span>03</span><div><strong>Review your request</strong><small>We’ll help with the details</small></div></div>
+          </div>
+          <div class="help-card"><span aria-hidden="true">✳</span><p><strong>Have something special in mind?</strong><br>Share your dietary needs and ideas in the notes. We love a custom request.</p></div>
+        </div>
+
+        <form class="booking-form" id="booking-form">
+          <section class="form-step" aria-labelledby="event-heading">
+            <div class="form-heading">
+              <span class="form-number">01</span>
+              <div><h3 id="event-heading">The occasion</h3><p>Start with the details we need to make it yours.</p></div>
+            </div>
+            <div class="field-grid">
+              <label class="field field-wide">What are we celebrating?
+                <select id="event-type" name="eventType" required>
+                  <option value="" selected disabled>Choose your occasion</option>
+                  <option value="Wedding">Wedding</option>
+                  <option value="Baptism">Baptism</option>
+                  <option value="Birthday">Birthday</option>
+                  <option value="Other celebration">Other celebration</option>
+                </select>
+              </label>
+              <label class="field">Your name
+                <input name="name" autocomplete="name" placeholder="e.g. Alex Morgan" required>
+              </label>
+              <label class="field">Email address
+                <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+              </label>
+              <label class="field">Event date
+                <input id="event-date" type="date" name="date" required>
+              </label>
+              <label class="field">Guest count
+                <input id="guest-count" type="number" name="guests" min="1" max="1000" value="50" required>
+              </label>
+            </div>
+            <p class="occasion-message" id="occasion-message" aria-live="polite">A lovely day starts with a lovely table.</p>
+          </section>
+
+          <section class="form-step" aria-labelledby="package-heading">
+            <div class="form-heading">
+              <span class="form-number">02</span>
+              <div><h3 id="package-heading">Choose your spread</h3><p>Every package is made fresh and served with care.</p></div>
+            </div>
+            <div class="package-list">
+              <label class="package-card">
+                <input type="radio" name="package" value="Gather" data-price="32" checked>
+                <span class="package-radio" aria-hidden="true"></span>
+                <span class="package-info"><strong>The Gather</strong><small>A generous, feel-good classic</small></span>
+                <span class="package-price">$32<small> / guest</small></span>
+              </label>
+              <label class="package-card">
+                <input type="radio" name="package" value="Gather &amp; Feast" data-price="46">
+                <span class="package-radio" aria-hidden="true"></span>
+                <span class="package-info"><strong>Gather &amp; Feast</strong><small>A little extra for the occasion</small></span>
+                <span class="package-price">$46<small> / guest</small></span>
+              </label>
+              <label class="package-card">
+                <input type="radio" name="package" value="The Grand Table" data-price="62">
+                <span class="package-radio" aria-hidden="true"></span>
+                <span class="package-info"><strong>The Grand Table</strong><small>Our most celebratory menu</small></span>
+                <span class="package-price">$62<small> / guest</small></span>
+              </label>
+            </div>
+          </section>
+
+          <section class="form-step" aria-labelledby="menu-heading">
+            <div class="form-heading">
+              <span class="form-number">03</span>
+              <div><h3 id="menu-heading">Make it yours</h3><p>Add your favorites to personalize the menu.</p></div>
+            </div>
+            <fieldset class="menu-options">
+              <legend class="sr-only">Optional menu additions</legend>
+              <label class="menu-option"><input type="checkbox" name="extras" value="Seasonal grazing board" data-price="6"><span class="checkmark" aria-hidden="true"></span><span class="menu-name"><strong>Seasonal grazing board</strong><small>Local cheeses, fruit &amp; little bites</small></span><span class="menu-price">+$6 <small>/ guest</small></span></label>
+              <label class="menu-option"><input type="checkbox" name="extras" value="Herb-roasted chicken" data-price="8"><span class="checkmark" aria-hidden="true"></span><span class="menu-name"><strong>Herb-roasted chicken</strong><small>Golden, tender &amp; garden-herb seasoned</small></span><span class="menu-price">+$8 <small>/ guest</small></span></label>
+              <label class="menu-option"><input type="checkbox" name="extras" value="Wild mushroom risotto" data-price="7"><span class="checkmark" aria-hidden="true"></span><span class="menu-name"><strong>Wild mushroom risotto</strong><small>Slow-stirred, rich &amp; vegetarian</small></span><span class="menu-price">+$7 <small>/ guest</small></span></label>
+              <label class="menu-option"><input type="checkbox" name="extras" value="Mini celebration desserts" data-price="5"><span class="checkmark" aria-hidden="true"></span><span class="menu-name"><strong>Mini celebration desserts</strong><small>A sweet little finish for everyone</small></span><span class="menu-price">+$5 <small>/ guest</small></span></label>
+              <label class="menu-option"><input type="checkbox" name="extras" value="Fresh lemonade &amp; iced tea" data-price="4"><span class="checkmark" aria-hidden="true"></span><span class="menu-name"><strong>Fresh lemonade &amp; iced tea</strong><small>House-made, bright &amp; refreshing</small></span><span class="menu-price">+$4 <small>/ guest</small></span></label>
+            </fieldset>
+            <label class="field notes-field">Dietary needs or special requests <span class="optional">(optional)</span>
+              <textarea name="notes" rows="3" placeholder="Vegetarian options, allergies, or anything else we should know…"></textarea>
+            </label>
+          </section>
+
+          <aside class="estimate" aria-live="polite" aria-label="Estimated booking price">
+            <div><span class="eyebrow">YOUR CURRENT ESTIMATE</span><p><span id="estimate-price">$1,600</span><small>USD · before taxes &amp; service</small></p></div>
+            <div class="estimate-details"><span id="estimate-package">The Gather</span><span id="estimate-guests">50 guests</span></div>
+          </aside>
+          <button class="button button-dark submit-button" type="submit">Review my booking request <span aria-hidden="true">↗</span></button>
+          <p class="form-footnote">This estimate is a starting point. Your request won’t be sent until we confirm availability with you.</p>
+          <div class="confirmation" id="confirmation" role="status" tabindex="-1" hidden></div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="#" aria-label="Gather and Graze home"><span class="brand-mark" aria-hidden="true">g<span>&amp;</span>g</span><span>gather <i>&amp;</i> graze</span></a>
+      <p>Good food makes good memories.</p>
+      <span>© <span id="year"></span> Gather &amp; Graze</span>
+    </footer>
+  </body>
+</html>
