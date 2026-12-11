@@ -48,13 +48,15 @@ form.addEventListener("submit", (event) => {
     month: "long",
     day: "numeric"
   });
+  const guests = Number(details.get("guests"));
+  const guestLabel = `${guests} ${guests === 1 ? "guest" : "guests"}`;
   const notes = details.get("notes").trim();
 
   confirmation.replaceChildren();
   const title = document.createElement("strong");
   title.textContent = "Your request preview is ready!";
   const summary = document.createElement("span");
-  summary.textContent = `${details.get("eventType")} for ${details.get("guests")} guests on ${date}. ${details.get("package")} package with ${menuSummary}. Estimated total: ${estimatePrice.textContent}.`;
+  summary.textContent = `${details.get("eventType")} for ${guestLabel} on ${date}. ${details.get("package")} package with ${menuSummary}. Estimated total: ${estimatePrice.textContent}.`;
   confirmation.append(title, summary);
 
   if (notes) {
@@ -64,12 +66,17 @@ form.addEventListener("submit", (event) => {
   }
 
   const contact = document.createElement("span");
-  contact.textContent = ` To continue, contact our team at ${details.get("email")} with these details. This preview has not been submitted to a catering provider.`;
+  contact.textContent = ` Contact email: ${details.get("email")}. This preview is not sent or stored; contact your catering provider to request availability.`;
   confirmation.append(contact);
   confirmation.hidden = false;
   confirmation.focus();
 });
 
-document.querySelector("#event-date").min = new Date().toISOString().split("T")[0];
+const today = new Date();
+document.querySelector("#event-date").min = [
+  today.getFullYear(),
+  String(today.getMonth() + 1).padStart(2, "0"),
+  String(today.getDate()).padStart(2, "0")
+].join("-");
 document.querySelector("#year").textContent = new Date().getFullYear();
 updateEstimate();
