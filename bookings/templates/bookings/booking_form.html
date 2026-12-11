@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Event - ST.THOMAS CATERING</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-size: 14px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            transition: background 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .booking-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #ff5722 0%, #e91e63 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .card-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .card-header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .package-info {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 25px 30px;
+            border-bottom: 3px solid #f09075;
+        }
+
+        .package-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: white;
+            color: #f09075;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .package-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .package-info p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-container {
+            padding: 40px 30px;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            color: #555;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        label .required {
+            color: #ff5722;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="number"],
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        input[type="date"]:focus,
+        input[type="number"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #ff5722;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #ff5722 0%, #e91e63 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 87, 34, 0.4);
+        }
+
+        .info-note {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #666;
+            margin-top: 20px;
+        }
+
+        .error-message {
+            background: #fee;
+            color: #c33;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .success-message {
+            background: #efe;
+            color: #3c3;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .card-header h1 {
+                font-size: 24px;
+            }
+
+            .package-info h2 {
+                font-size: 22px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="{% url 'menu' %}" class="back-link">← Back to Menu</a>
+
+        <div class="booking-card">
+            <div class="card-header">
+                <h1>Complete Your Booking</h1>
+                <p>Fill in the details below to reserve your event</p>
+            </div>
+
+            <div class="package-info">
+                <div class="package-badge">Selected Package</div>
+                <h2>{{ package_name|title }} Package</h2>
+                <p>Perfect choice for your special event!</p>
+            </div>
+
+            <div class="form-container">
+                {% if error_message %}
+                <div class="error-message">{{ error_message }}</div>
+                {% endif %}
+
+                <form method="POST" action="{% url 'booking' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="package" value="{{ package }}">
+
+                    <div class="form-section">
+                        <h3 class="section-title">Event Details</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="event_date">Event Date <span class="required">*</span></label>
+                                <input type="date" id="event_date" name="event_date" required min="{{ today }}">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="num_guests">Number of Guests <span class="required">*</span></label>
+                                <input type="number" id="num_guests" name="num_guests" required min="10" max="1000" placeholder="e.g., 100">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="event_type">Event Type <span class="required">*</span></label>
+                            <input type="text" id="event_type" name="event_type" required placeholder="e.g., Wedding, Birthday, Corporate Event">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="section-title">Contact Information</h3>
+                        
+                        <div class="form-group">
+                            <label for="contact_name">Full Name <span class="required">*</span></label>
+                            <input type="text" id="contact_name" name="contact_name" required value="{{ user.get_full_name }}" placeholder="Your full name">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contact_email">Email Address <span class="required">*</span></label>
+                                <input type="email" id="contact_email" name="contact_email" required value="{{ user.email }}" placeholder="your@email.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contact_phone">Phone Number <span class="required">*</span></label>
+                                <input type="tel" id="contact_phone" name="contact_phone" required placeholder="+91 98765 43210">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="section-title">Additional Information</h3>
+                        
+                        <div class="form-group">
+                            <label for="notes">Special Requests or Notes (Optional)</label>
+                            <textarea id="notes" name="notes" placeholder="Any dietary restrictions, special arrangements, or additional information..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="info-note">
+                        <strong>📌 Note:</strong> This booking request will be reviewed by our team. We'll contact you within 24 hours to confirm availability and discuss final details.
+                    </div>
+
+                    <button type="submit" class="submit-btn">Submit Booking Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

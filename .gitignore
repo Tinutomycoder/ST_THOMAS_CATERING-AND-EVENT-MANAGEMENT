@@ -1,0 +1,35 @@
+# Python
+*.py[cod]
+*$py.class
+*.so
+.Python
+__pycache__/
+*.pyc
+
+# Virtual Environment (DO NOT INCLUDE IN ZIP)
+venv/
+env/
+ENV/
+tinu/
+
+# Django
+*.log
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Migrations (optional - you can keep or exclude)
+# */migrations/*
+# !*/migrations/__init__.py

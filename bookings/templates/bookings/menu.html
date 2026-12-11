@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Menu - ST.THOMAS CATERING</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        .navbar-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ff5722;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+        }
+
+        .navbar-menu {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .navbar-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-menu a:hover {
+            color: #ff5722;
+        }
+
+        .btn-logout {
+            background: linear-gradient(135deg, #ff5722, #e91e63);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-logout:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(255, 87, 34, 0.9), rgba(233, 30, 99, 0.8)),
+                        url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600') center/cover;
+            color: white;
+            text-align: center;
+            padding: 100px 20px 80px;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+
+        /* Menu Categories */
+        .menu-categories {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 40px 20px;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 12px 30px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            color: #333;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .category-btn:hover, .category-btn.active {
+            background: linear-gradient(135deg, #ff5722, #e91e63);
+            color: white;
+            border-color: #ff5722;
+            transform: translateY(-2px);
+        }
+
+        /* Menu Section */
+        .menu-section {
+            max-width: 1400px;
+            margin: 60px auto;
+            padding: 0 40px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #333;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+            align-items: stretch;
+        }
+
+        /* 2 columns on medium screens */
+        @media (max-width: 1200px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* 1 column on small screens */
+        @media (max-width: 768px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            height: 390px; /* unified height */
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .menu-card-image {
+            width: 100%;
+            height: 160px; /* smaller image to fit unified height */
+            object-fit: cover;
+        }
+
+        .menu-card-content {
+            padding: 16px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .menu-card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        /* Package Badge */
+        .package-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: linear-gradient(135deg, #ff5722, #e91e63);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .package-badge.premium {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+        }
+
+        .package-badge.deluxe {
+            background: linear-gradient(135deg, #9C27B0, #E91E63);
+        }
+
+        .package-badge.budget {
+            background: linear-gradient(135deg, #4CAF50, #8BC34A);
+        }
+
+        .package-badge.wedding {
+            background: linear-gradient(135deg, #E91E63, #F06292);
+        }
+
+        .package-badge.corporate {
+            background: linear-gradient(135deg, #2196F3, #03A9F4);
+        }
+
+        /* Price Section */
+        .price-section {
+            text-align: center;
+            padding: 12px 15px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .price-label {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .price-range {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ff5722;
+            margin-bottom: 3px;
+        }
+
+        .gst-info {
+            font-size: 0.75rem;
+            color: #888;
+        }
+
+        /* Menu Details */
+        .menu-details {
+            margin-bottom: 12px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .menu-column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 0;
+            border-bottom: 1px dashed #e0e0e0;
+        }
+
+        .menu-item-row:last-of-type {
+            border-bottom: none;
+        }
+
+        .item-name {
+            font-size: 0.85rem;
+            color: #555;
+        }
+
+        .item-count {
+            font-weight: 700;
+            color: #ff5722;
+            font-size: 0.9rem;
+        }
+
+        .item-note {
+            font-size: 0.75rem;
+            color: #888;
+            font-style: italic;
+        }
+
+        .menu-item-row.optional {
+            background: #fff9e6;
+            padding: 6px 8px;
+            border-radius: 4px;
+            margin: 3px 0;
+        }
+
+        .course-header {
+            font-weight: 700;
+            color: #ff5722;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            margin-bottom: 6px;
+            padding-bottom: 4px;
+            border-bottom: 2px solid #ff5722;
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 768px) {
+            .menu-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .course-header {
+                grid-column: 1;
+            }
+        }
+
+        /* Conditions and Button */
+        .conditions {
+            font-size: 0.75rem;
+            color: #888;
+            text-align: center;
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+
+        .btn-talk {
+            width: 100%;
+            background: linear-gradient(135deg, #ff5722, #e91e63);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(255, 87, 34, 0.3);
+        }
+
+        .btn-talk:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 87, 34, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 80px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar-container {
+                padding: 0 20px;
+            }
+
+            .menu-section {
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="/dashboard/" class="navbar-logo">
+                <span class="logo-icon">🍽️</span>
+                <span>ST.THOMAS CATERING</span>
+            </a>
+            <div class="navbar-menu">
+                <a href="/dashboard/">Home</a>
+                <a href="/menu/">Menu</a>
+                <a href="{% url 'profile' %}">My Profile</a>
+                <form method="post" action="/logout/" style="display: inline; margin: 0;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-logout" style="border: none; cursor: pointer;">Logout</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <h1 class="hero-title">Our Delicious Menu</h1>
+        <p class="hero-subtitle">Explore our curated selection of mouthwatering dishes crafted to make your events unforgettable</p>
+    </section>
+
+
+
+    <!-- Menu Section -->
+    <section class="menu-section">
+        <h2 class="section-title">Our Catering Packages</h2>
+        
+        <div class="menu-grid">
+            <!-- Standard Menu Package -->
+            <div class="menu-card">
+                <div class="package-badge">POPULAR</div>
+                <div class="menu-card-content">
+                    <h3 class="menu-card-title">Standard Menu</h3>
+                    <div class="price-section">
+                        <div class="price-label">Rate per person</div>
+                        <div class="price-range">₹400 - ₹550</div>
+                        <div class="gst-info">+ 5% GST</div>
+                    </div>
+                    
+                    <div class="menu-details">
+                        <div class="menu-item-row">
+                            <span class="item-name">Welcome Drink</span>
+                            <span class="item-count">4</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Salads</span>
+                            <span class="item-count">4</span>
+                        </div>
+                        
+                        <div class="course-header">First Course</div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Breads</span>
+                            <span class="item-count">2</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Non-Veg Items</span>
+                            <span class="item-count">1</span>
+                        </div>
+                        <div class="menu-item-row optional">
+                            <span class="item-name">Rice & Curries</span>
+                            <span class="item-note">(Optional)</span>
+                        </div>
+                        
+                        <div class="course-header">Main Course</div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Rice</span>
+                            <span class="item-count">1</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Veg Items</span>
+                            <span class="item-count">2</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Non-Veg Items</span>
+                            <span class="item-count">2</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Pickles</span>
+                            <span class="item-count">3</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Desserts</span>
+                            <span class="item-count">3</span>
+                        </div>
+                    </div>
+                    
+                    <div class="conditions">* Conditions Apply</div>
+                    <a href="/booking/?package=standard" class="btn-talk" style="text-decoration: none; display: block; text-align: center;">Book This Menu</a>
+                </div>
+            </div>
+
+            <!-- Premium Menu Package -->
+            <div class="menu-card">
+                <div class="package-badge premium">PREMIUM</div>
+                <div class="menu-card-content">
+                    <h3 class="menu-card-title">Premium Menu</h3>
+                    <div class="price-section">
+                        <div class="price-label">Rate per person</div>
+                        <div class="price-range">₹650 - ₹850</div>
+                        <div class="gst-info">+ 5% GST</div>
+                    </div>
+                    
+                    <div class="menu-details">
+                        <div class="menu-item-row">
+                            <span class="item-name">Welcome Drink</span>
+                            <span class="item-count">6</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Salads</span>
+                            <span class="item-count">6</span>
+                        </div>
+                        
+                        <div class="course-header">First Course</div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Breads</span>
+                            <span class="item-count">3</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Veg Items</span>
+                            <span class="item-count">1</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Non-Veg Items</span>
+                            <span class="item-count">2</span>
+                        </div>
+                        
+                        <div class="course-header">Main Course</div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Rice</span>
+                            <span class="item-count">2</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Veg Items</span>
+                            <span class="item-count">3</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Non-Veg Items</span>
+                            <span class="item-count">3</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Pickles</span>
+                            <span class="item-count">4</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Desserts</span>
+                            <span class="item-count">4</span>
+                        </div>
+                    </div>
+                    
+                    <div class="conditions">* Conditions Apply</div>
+                    <a href="/booking/?package=premium" class="btn-talk" style="text-decoration: none; display: block; text-align: center;">Book This Menu</a>
+                </div>
+            </div>
+
+            <!-- Deluxe Menu Package -->
+            <div class="menu-card">
+                <div class="package-badge deluxe">DELUXE</div>
+                <div class="menu-card-content">
+                    <h3 class="menu-card-title">Deluxe Menu</h3>
+                    <div class="price-section">
+                        <div class="price-label">Rate per person</div>
+                        <div class="price-range">₹900 - ₹1200</div>
+                        <div class="gst-info">+ 5% GST</div>
+                    </div>
+                    
+                    <div class="menu-details">
+                        <div class="menu-item-row">
+                            <span class="item-name">Welcome Drink</span>
+                            <span class="item-count">8</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Salads</span>
+                            <span class="item-count">8</span>
+                        </div>
+                        
+                        <div class="course-header">First Course</div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Breads</span>
+                            <span class="item-count">4</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Veg Items</span>
+                            <span class="item-count">2</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Non-Veg Items</span>
+                            <span class="item-count">3</span>
+                        </div>
+                        
+                        <div class="course-header">Main Course</div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Rice & Biryani</span>
+                            <span class="item-count">3</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Veg Items</span>
+                            <span class="item-count">4</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Non-Veg Items</span>
+                            <span class="item-count">4</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Pickles & Raita</span>
+                            <span class="item-count">5</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Desserts</span>
+                            <span class="item-count">5</span>
+                        </div>
+                    </div>
+                    
+                    <div class="conditions">* Conditions Apply</div>
+                    <a href="/booking/?package=deluxe" class="btn-talk" style="text-decoration: none; display: block; text-align: center;">Book This Menu</a>
+                </div>
+            </div>
+
+            <!-- Budget Menu Package -->
+            <div class="menu-card">
+                <div class="package-badge budget">BUDGET</div>
+                <div class="menu-card-content">
+                    <h3 class="menu-card-title">Budget Menu</h3>
+                    <div class="price-section">
+                        <div class="price-label">Rate per person</div>
+                        <div class="price-range">₹250 - ₹350</div>
+                        <div class="gst-info">+ 5% GST</div>
+                    </div>
+                    
+                    <div class="menu-details">
+                        <div class="menu-item-row">
+                            <span class="item-name">Welcome Drink</span>
+                            <span class="item-count">2</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Salads</span>
+                            <span class="item-count">2</span>
+                        </div>
+                        
+                        <div class="course-header">First Course</div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Breads</span>
+                            <span class="item-count">2</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Veg Items</span>
+                            <span class="item-count">1</span>
+                        </div>
+                        
+                        <div class="course-header">Main Course</div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Rice</span>
+                            <span class="item-count">1</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Veg Items</span>
+                            <span class="item-count">2</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Non-Veg Items</span>
+                            <span class="item-count">1</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Pickles</span>
+                            <span class="item-count">2</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Desserts</span>
+                            <span class="item-count">2</span>
+                        </div>
+                    </div>
+                    
+                    <div class="conditions">* Conditions Apply</div>
+                    <a href="/booking/?package=budget" class="btn-talk" style="text-decoration: none; display: block; text-align: center;">Book This Menu</a>
+                </div>
+            </div>
+
+            <!-- Wedding Special Package -->
+            <div class="menu-card">
+                <div class="package-badge wedding">WEDDING SPECIAL</div>
+                <div class="menu-card-content">
+                    <h3 class="menu-card-title">Wedding Special</h3>
+                    <div class="price-section">
+                        <div class="price-label">Rate per person</div>
+                        <div class="price-range">₹1500 - ₹2000</div>
+                        <div class="gst-info">+ 5% GST</div>
+                    </div>
+                    
+                    <div class="menu-details">
+                        <div class="menu-item-row">
+                            <span class="item-name">Welcome Drink</span>
+                            <span class="item-count">10</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Live Counters</span>
+                            <span class="item-count">3</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Salads & Starters</span>
+                            <span class="item-count">10</span>
+                        </div>
+                        
+                        <div class="course-header">First Course</div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Breads</span>
+                            <span class="item-count">5</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Veg Items</span>
+                            <span class="item-count">3</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Non-Veg Items</span>
+                            <span class="item-count">4</span>
+                        </div>
+                        
+                        <div class="course-header">Main Course</div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Rice & Biryani</span>
+                            <span class="item-count">4</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Veg Items</span>
+                            <span class="item-count">5</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Non-Veg Items</span>
+                            <span class="item-count">5</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Desserts</span>
+                            <span class="item-count">6</span>
+                        </div>
+                    </div>
+                    
+                    <div class="conditions">* Conditions Apply</div>
+                    <a href="/booking/?package=wedding" class="btn-talk" style="text-decoration: none; display: block; text-align: center;">Book This Menu</a>
+                </div>
+            </div>
+
+            <!-- Corporate Event Package -->
+            <div class="menu-card">
+                <div class="package-badge corporate">CORPORATE</div>
+                <div class="menu-card-content">
+                    <h3 class="menu-card-title">Corporate Event</h3>
+                    <div class="price-section">
+                        <div class="price-label">Rate per person</div>
+                        <div class="price-range">₹550 - ₹750</div>
+                        <div class="gst-info">+ 5% GST</div>
+                    </div>
+                    
+                    <div class="menu-details">
+                        <div class="menu-item-row">
+                            <span class="item-name">Tea/Coffee</span>
+                            <span class="item-count">Unlimited</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Snacks</span>
+                            <span class="item-count">5</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Salads</span>
+                            <span class="item-count">4</span>
+                        </div>
+                        
+                        <div class="course-header">Main Course</div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Breads</span>
+                            <span class="item-count">2</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Rice</span>
+                            <span class="item-count">2</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Veg Items</span>
+                            <span class="item-count">3</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Non-Veg Items</span>
+                            <span class="item-count">2</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Pickles & Raita</span>
+                            <span class="item-count">3</span>
+                        </div>
+                        <div class="menu-item-row">
+                            <span class="item-name">Desserts</span>
+                            <span class="item-count">3</span>
+                        </div>
+                    </div>
+                    
+                    <div class="conditions">* Conditions Apply</div>
+                    <a href="/booking/?package=corporate" class="btn-talk" style="text-decoration: none; display: block; text-align: center;">Book This Menu</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Copyright &copy; <script>document.write(new Date().getFullYear());</script> ST.THOMAS CATERING. All rights reserved.</p>
+    </footer>
+</body>
+</html>
